@@ -31,7 +31,7 @@ def format_notebook_content(path: pathlib.Path) -> Optional[dict]:
                     if formatted_string != string:
                         modification_found = True
                         cell["source"] = [
-                            s + "\n" for s in formatted_string.split("\n")
+                            "\n" + s for s in formatted_string.split("\n")
                         ][:-1]
 
                 except black.InvalidInput:
