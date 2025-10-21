@@ -19,7 +19,6 @@ def format_notebook_content(path: pathlib.Path) -> Optional[dict]:
     try:  # Some ipynb files will not contain json
 
         nb = json.loads(content)
-        modification_found = False
 
         try:  # Some ipynb files will have no cells
 
@@ -27,12 +26,8 @@ def format_notebook_content(path: pathlib.Path) -> Optional[dict]:
 
                 try:  # Some ipynb files will not have valid source code
                     string = "".join(cell["source"])
-                    formatted_string = black.format_str(string, mode=black.FileMode())
                     if formatted_string != string:
                         modification_found = True
-                        cell["source"] = [
-                            s + "\n" for s in formatted_string.split("\n")
-                        ][:-1]
 
                 except black.InvalidInput:
                     pass
